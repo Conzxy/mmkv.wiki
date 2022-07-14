@@ -12,7 +12,7 @@
 具体来说，我将该协议命名为`MMBP(Memory binary protocol)`。<br>
 协议格式有两种（其实也可以合并为一种，但有些字段实际还是没必要，会占用多余的bit以表示是否设置）
 
-#### MMBP request
+# MMBP request
 
 ![mmbp1.png](https://s2.loli.net/2022/07/07/eAowDHXYmOf4tuB.png)
 * [`command`](https://github.com/Conzxy/mmkv/blob/main/mmkv/protocol/command.h): 命令类型（16bit的枚举类型）
@@ -31,7 +31,7 @@
 * `count`: 32位整型，用于strpopback, list pop命令，sorted set的order相关命令等
 * `range`: 2个64位整型构成的范围，之所以是64位，是因为我想把`double`类型塞进去。只要通过`*(uint64_t*)&d`强转就能使`double`的bit mode不变，因此无关乎整型是否，只要底层表示不变。用于实现list和sorted set部分命令。
 
-#### MMBP response
+# MMBP response
 
 ![mmbp2.png](https://s2.loli.net/2022/07/07/Kg9cIR3xJ2sm4Xz.png)
 * `status_code`: 状态码，表示命令执行的结果。<br>
