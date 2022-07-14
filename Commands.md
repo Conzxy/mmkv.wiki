@@ -1,5 +1,4 @@
-支持的命令：
-* Common
+# Common
 
 |Command | Effect |
 | --- | ---    |
@@ -9,7 +8,7 @@
 | keyall | 获取所有键 |
 | memorystat | 返回memory footprint信息，一般供CLI使用 |
 
-* CLI(Command line interface)
+# CLI(Command line interface)
 
 | Command | Effect |
 | --- | --- |
@@ -17,7 +16,7 @@
 | help | 查看help信息 |
 
 
-* string
+# string
 
 | Command | Effect |
 | --- | --- |
@@ -28,7 +27,7 @@
 | strappend key value | 添加value到key对应字符串尾后 |
 | strpopback key count | 删除key对应字符串尾部count个数字符 |
 
-* list
+# list
 
 | Command | Effect |
 |--- | ---| 
@@ -41,7 +40,7 @@
 | lgetall key | 获取key对应列表的所有元素 |
 | lgetrange key range(integer) | 获取key对应列表在range中的元素（range是左闭右开，即[left, right) )|
 
-* sorted set
+# sorted set
 
 以下的range均是完全闭区间，即`[left, right]`
 
@@ -61,7 +60,7 @@
 | vrangebyweight key weight_range(double) | 获取在key对应有序集中权重范围内的成员和权重 |
 | vrrangebyweight key weight_range(double) | 获取在key对应有序集中权重范围内的成员和权重 （逆序） |
 
-* hash set
+# hash set
 
 | Command | Effect |
 | --- | --- |
@@ -80,7 +79,7 @@
 | ssubto dst key1 key2 | 将key1和key2对应集合的差集存到dst集合中 |
 | ssubsize key1 key2 | 获取key1和key2对应集合的差集的大小 |
 
-* map
+# map
 
 | Command | Effect |
 | --- | --- |
