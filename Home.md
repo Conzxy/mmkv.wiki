@@ -1,5 +1,4 @@
-# Mmkv(Memory Key-Value database/cache)
-## Introducation
+# Introducation
 `mmkv`是一个基于**内存**的**键值型**数据库（或缓存），支持多种数据结构，包括
 * 字符串(string)
 * 列表(list)
@@ -19,7 +18,7 @@
 
 暂时没有考虑针对个别数据类型进行特化，比如满足一定的条件，list可以采用局部性更好的动态数组而不是链表等。
 
-## Build
+# Build
 项目依赖于[kanon](https://github.com/Conzxy/kanon)和[xxHash](https://github.com/Cyan4973/xxHash)。<br>
 前者是我个人开发的网络库，后者是项目使用的哈希算法。<br>
 安装参考各自的`github`页面中的`README.md`。<br>
