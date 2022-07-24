@@ -1,15 +1,14 @@
-# Log/Recovery
 `mmkv`目前只支持一种Log方式：在执行命令前先写入`MMBP` request。<br>
 日志本身是异步写入的，因此不需要担心因等待IO准备而导致IO线程阻塞。
 
-## Config
+# Config
 在config文件中有一项：
 ```
 LogMethod: request
 # 不设置或为其他值则为None，即不持久化和恢复
 ```
 
-## Parser
+# Parser
 由于request log是二进制编码的，因此我预先准备了`rlogdump`来解析该文件并显示：
 ```shell
 ./build.sh rlogdump
