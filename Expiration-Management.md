@@ -5,7 +5,7 @@
 
 对于主动检测的周期，默认是`60 seconds`，可以通过`config`调整，`-1`表示不进行主动检测。
 
-## Implementation
+# Implementation
 具体来说，显然存储`<key -> expiration time>`需要另开一个字典，因为不是所有key都有过期时间。
 ```cpp
 class MmkvDb {
