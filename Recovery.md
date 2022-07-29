@@ -2,13 +2,7 @@
 日志本身是异步写入的，因此不需要担心因等待IO准备而导致IO线程阻塞。
 
 # Config
-在config文件中有一项：
-```
-# 不设置或为其他值则为None，即不持久化和恢复
-LogMethod: request
-
-# 设置request log的存放为止
-RequestLogLocation: /tmp/.mmkv-request.log
+在配置文件中可以指定存放位置和log方式。
 
 ```
 
