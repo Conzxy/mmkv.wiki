@@ -4,8 +4,12 @@
 # Config
 在config文件中有一项：
 ```
-LogMethod: request
 # 不设置或为其他值则为None，即不持久化和恢复
+LogMethod: request
+
+# 设置request log的存放为止
+RequestLogLocation: /tmp/.mmkv-request.log
+
 ```
 
 # Parser
