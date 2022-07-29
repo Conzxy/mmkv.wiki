@@ -4,8 +4,6 @@
 # Config
 在配置文件中可以指定存放位置和log方式。
 
-```
-
 # Parser
 由于request log是二进制编码的，因此我预先准备了`rlogdump`来解析该文件并显示：
 ```shell
