@@ -1,4 +1,4 @@
-配置文件默认是与`mmkv-sever`放在同一个目录。<br>
+配置文件默认是与`mmkv-sever`放在同一个目录的`mmkv.conf`。<br>
 当然你也可以指定配置文件的位置：
 ```shell
 $ ./mmkv-server --config/-c location
@@ -9,7 +9,12 @@ $ ./mmkv-server --config/-c location
 
 # Field
 * `LogMethod`
-  *  request: 写入`MMBP`请求，支持读取`MMBP`请求恢复DB
-  *  other: 不执行Log和Recover
-* `ExpirationCheckCycle`：主动检测过期键的周期（默认：60秒）
-* `RequestLogLocation`：request log存放的位置（默认：/tmp/.mmkv-request.log）
+  * request: 写入`MMBP`请求，支持读取`MMBP`请求恢复DB
+  * none: 不执行Log和Recover
+* `ExpirationCheckCycle`：主动检测过期键的周期（默认：60秒）。
+* `RequestLogLocation`：request log存放的位置（默认：/tmp/.mmkv-request.log）。
+* `LazyExpiration`: 懒惰检查过期键，即`update/search`某个键的时候，检查其是否过期。
+* `ReplacePolicy`: 在执行`update`命令时，数据库达到最大内存占用的话，根据指定的替换算法释放键。
+  * lru: Least-recently-used
+  * none: 不论最大内存占用的指定，不进行替换
+* `DiagnosticLogDirectory`: 诊断日志的存放目录
