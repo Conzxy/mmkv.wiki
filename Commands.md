@@ -11,6 +11,7 @@
 | expiramat key | 同expireat，但单位是millisecond |
 | expireafter key | 设置key的过期时间为当前时间加上间隔（单位为second）|
 | expiremafter key | 同expireafter，但单位是millisecond |
+| persist key | 删除key的过期时间，使之持久（没有过期时间也OK） |
 
 # CLI(Command line interface)
 
@@ -26,7 +27,7 @@
 | --- | --- |
 | stradd key value | 添加string pair <key, value> |
 | strget key | 获取key对应的字符串 |
-| strset key value | 修改key对应的字符串为value |
+| strset key value | 修改key对应的字符串为value（不存在也OK） |
 | strdel key | 删除key对应的字符串 |
 | strappend key value | 添加value到key对应字符串尾后 |
 | strpopback key count | 删除key对应字符串尾部count个数字符 |
@@ -70,6 +71,7 @@
 | --- | --- |
 | sadd key members... | 添加members...到key对应的(无序)集合中，如果key不存在，则先创建 |
 | sdelm key member | 删除key对应集合中的member |
+| sranddelm key | 随机删除集合中的一个元素 |
 | ssize key | 获取key对应集合的成员个数 |
 | sall key | 获取key对应集合的所有成员 |
 | sexists key member | 检验key对应的集合中是否存在成员member |
