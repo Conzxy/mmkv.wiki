@@ -14,7 +14,8 @@ $ ./mmkv-server --config/-c location
 * `ExpirationCheckCycle`：主动检测过期键的周期（默认：60秒）。
 * `RequestLogLocation`：request log存放的位置（默认：/tmp/.mmkv-request.log）。
 * `LazyExpiration`: 懒惰检查过期键，即`update/search`某个键的时候，检查其是否过期。
+* `DiagnosticLogDirectory`: 诊断日志的存放目录
 * `ReplacePolicy`: 在执行`update`命令时，数据库达到最大内存占用的话，根据指定的替换算法释放键。
   * lru: Least-recently-used
   * none: 不论最大内存占用的指定，不进行替换
-* `DiagnosticLogDirectory`: 诊断日志的存放目录
+* MaxMemoryUsage: 最大内存占用，格式为：`usage [B/KB/MB/GB]`
