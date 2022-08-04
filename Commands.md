@@ -16,8 +16,8 @@
 | expireafter key | 设置key的过期时间为当前时间加上间隔（单位为second）|
 | expiremafter key | 同expireafter，但单位是millisecond |
 | persist key | 删除key的过期时间，使之持久（没有过期时间也OK） |
-| expiration key | 获取key对应的过期时间 |
-| ttl key | 获取key对应的生存时间(time to live) |
+| expiration key | 获取key对应的过期时间（毫秒） |
+| ttl key | 获取key对应的生存时间(time to live)（毫秒） |
 
 # CLI(Command line interface)
 
