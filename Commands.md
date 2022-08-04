@@ -7,11 +7,17 @@
 | del key | 删除key，无论其数据类型 |
 | keyall | 获取所有键 |
 | memorystat | 返回memory footprint信息，一般供CLI使用 |
+
+# Expiration
+|Command | Effect |
+| --- | --- |
 | expireat key | 设置key的过期时间（unix format，UTC，单位为second） |
 | expiramat key | 同expireat，但单位是millisecond |
 | expireafter key | 设置key的过期时间为当前时间加上间隔（单位为second）|
 | expiremafter key | 同expireafter，但单位是millisecond |
 | persist key | 删除key的过期时间，使之持久（没有过期时间也OK） |
+| expiration key | 获取key对应的过期时间 |
+| ttl key | 获取key对应的生存时间(time to live) |
 
 # CLI(Command line interface)
 
