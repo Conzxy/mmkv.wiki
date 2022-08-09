@@ -6,8 +6,8 @@
 
 # Policy
 * None: 不进行替换（一般是作为落地数据库使用）
-* LRU: 采用LRU(Least-recently-used)策略来替换旧键
+* LRU: 采用`Least-recently-used`策略来替换旧键。
+* MRU：采用`Most-recently-used`策略
 * LFU(TODO): 采用LFU(Least-frequently-used)策略
 * Random(TODO): 随机替换
-* CLOCK(TODO)
 
