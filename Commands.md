@@ -4,8 +4,10 @@
 | --- | ---    |
 | type key | 获取key的数据类型 |
 | rename key new_name | 更换key，其数据结构不变 |
-| del key | 删除key，无论其数据类型 |
 | keyall | 获取所有键 |
+| del key | 删除key，无论其数据类型 |
+| dels keys... | 删除多个key，返回删除的键数目 |
+| delall | 删除所有key， 返回删除的键数目 |
 | memorystat | 返回memory footprint信息，一般供CLI使用 |
 
 # Expiration
