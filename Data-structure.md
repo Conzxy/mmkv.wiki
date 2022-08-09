@@ -1,13 +1,14 @@
 `mmkv`的数据结构都在`/mmkv/algo`中，主要包括：
 * ReservedArray
 * Slist
-* HashTable
-* TreeHashTable
-* Dictionary(HashTable wrapper)
-* AvlDictionary(TreeHashTable wrapper)
 * Blist
+* HashTable
+* HashSet(HashTable derived class)
+* Dictionary(HashTable wrapper)
 * AvlTree
-* HashSet(HashTable wrapper)
+* TreeHashTable
+* AvlDictionary(TreeHashTable derived class)
+
 这些数据结构均是`STL-like`风格，区别在于API命名风格不同。
 
 # ReservedArray
@@ -19,10 +20,15 @@
 `Slist`是与`std::forward_list`类似的单链表，区别在于`Slist`没有哨兵且没有成环（因为没有哨兵作为尾后迭代器），为了节省空间（哈希表分离列表法可能会有很多空槽占用哨兵）。
 
 # HashTable
+`HashTable`是基于`Separate-list`策略的哈希表，列表类型是`Slist`，但是`rehash`策略并不是一次移动所有桶子(bucket)，而是每次读写操作移动一个桶子直到`rehash`完成，即所谓的`递进式再散列`(Incremental rehash)。<br>
+除此之外，为了可以用`&`代替`%`获得桶的索引，`rehash`呈两倍扩展，而不是选择最近的更大素数，尽管这会导致即使选用的哈希函数比较均一，在一定程度上会导致碰撞率上升而降低性能。这点可以通过更换列表类型缓解<br>
+不过该哈希表并没有针对迭代进行优化，因为一般这样做会降低`点查询`(point query)的性能，因此暂时不考虑这方面的优化。
 
 # HashSet
+`HashSet`是`HashTable`的子类，除了继承来的方法，还提供了三种方法支持对两个集合的`交集`，`并集`，`差集`的元素进行操作（传递回调）。
 
 # Dictionary
+`Dictionary`是`HashTable`的子类，差别不大，仅新增了更方便键值对的方法。
 
 # Blist
 `Blist`是类似`std::list`的双向链表，区别在于`Blist`没有哨兵且没有成环（同`Slist`的原因）。
@@ -31,7 +37,8 @@
 `mmkv`的有序集合，我没有选择**红黑树**或**跳表**，首先，跳表的性能并没有平衡树好，其次，红黑树的高度并不是严格的`O(lg(n))`而是`O(2lg(n+1))`。因此对于`读 > 写`的`mmkv`而言高度更严格平衡的`avl`树更为适合。
 
 # TreeHashTable
+`HashTable`采用链表的弊端在`HashTable`中已经讲明。`TreeHashTable`选用的列表类型是`平衡树`(balanced-search-tree)，可以使插入，删除，查询的算法复杂度维持在`O(lgn)`，在一定程度上缓解了由于哈希函数和表大小带来的问题。
 
 # AvlDictionary
-
+`AvlDictionary`是`AvlTreeMap`(`TreeHashTable`的别名)的子类，列表类型是`avl`树。
 
