@@ -2,4 +2,4 @@
 
 `wiki`重点描述一些`mmkv`的设计等细节。
 
-> 目前项目文档迁移至：https://conzxy.github.io/kanon/
+> 目前项目文档迁移至：https://conzxy.github.io/mmkv/
